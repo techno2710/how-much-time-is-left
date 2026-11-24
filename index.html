@@ -3,16 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light">
+    <meta name="color-scheme" content="light dark">
     <title>Schultage 07.09.2026 - 30.04.2027</title>
+    <script>
+        // Theme vor dem ersten Rendern setzen, damit kein Aufblitzen entsteht.
+        (function () {
+            var theme = null;
+            try {
+                theme = window.localStorage.getItem("schultage-theme");
+            } catch (error) {
+                theme = null;
+            }
+            if (theme !== "light" && theme !== "dark") {
+                var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                theme = prefersDark ? "dark" : "light";
+            }
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <main class="container">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dunkler Modus</button>
+
         <header class="header">
             <h1>Schultage bis zur RDP</h1>
             <p class="subtitle" id="range-label">Zeitraum wird geladen</p>
             <p class="clock" id="clock"></p>
+
+            <ul class="legend" aria-label="Legende">
+                <li><span class="dot dot--done"></span>vorbei</li>
+                <li><span class="dot dot--today"></span>heute</li>
+                <li><span class="dot dot--future"></span>kommt noch</li>
+                <li><span class="dot dot--free"></span>schulfrei (zählt nicht)</li>
+            </ul>
         </header>
 
         <section class="card card--total" aria-labelledby="total-title">
@@ -59,7 +84,7 @@
         <footer class="footer">
             <p>
                 Gezählt werden nur Schultage (Montag bis Freitag) in Niederösterreich im Zeitraum
-                07.09.2026 bis 30.04.2027. Ferien, Feiertage und schulfreie Tage zählen nicht.
+                07.09.2026 bis 30.04.2027. Ferien, Feiertage und schulfreie Tage sind schraffiert markiert und zählen nicht.
                 Die Figur springt jeden Schultag einen Punkt weiter und bleibt an schulfreien Tagen stehen.
             </p>
             <details class="footer__details">

@@ -1,14 +1,37 @@
-:root {
+:root,
+:root[data-theme="light"] {
+    color-scheme: light;
     --bg: #ffffff;
     --surface: #ffffff;
     --surface-border: #cbd5e1;
+    --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
     --text: #0f172a;
     --text-muted: #475569;
     --dot-border: #64748b;
+    --free-border: #64748b;
+    --free-stripe: #94a3b8;
+    --figure-line: #111827;
     --accent-total: #4338ca;
     --accent-month: #0369a1;
     --accent-week: #15803d;
     --radius: 16px;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0b1120;
+    --surface: #131c2f;
+    --surface-border: #334155;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+    --text: #f1f5f9;
+    --text-muted: #a8b5c7;
+    --dot-border: #94a3b8;
+    --free-border: #94a3b8;
+    --free-stripe: #64748b;
+    --figure-line: #f8fafc;
+    --accent-total: #a5b4fc;
+    --accent-month: #7dd3fc;
+    --accent-week: #86efac;
 }
 
 * {
@@ -27,14 +50,40 @@ body {
 }
 
 .container {
+    position: relative;
     max-width: 880px;
     margin: 0 auto;
     padding: 56px 20px 40px;
 }
 
+.theme-toggle {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    padding: 6px 14px;
+    border: 1.5px solid var(--surface-border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    border-color: var(--text-muted);
+}
+
+.theme-toggle:focus-visible,
+.footer__details summary:focus-visible {
+    outline: 3px solid var(--accent-total);
+    outline-offset: 2px;
+}
+
 .header {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 32px;
 }
 
 .header h1 {
@@ -56,13 +105,32 @@ body {
     font-variant-numeric: tabular-nums;
 }
 
+.legend {
+    --dot: 14px;
+    --accent: var(--accent-total);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 22px;
+    margin-top: 18px;
+    list-style: none;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
 .card {
     --accent: var(--accent-month);
     background: var(--surface);
     border: 1.5px solid var(--surface-border);
     border-radius: var(--radius);
     padding: 24px;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    box-shadow: var(--shadow);
 }
 
 .card--total {
@@ -84,7 +152,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
 }
 
 .card__head h2 {
@@ -102,43 +170,65 @@ body {
     color: var(--accent);
 }
 
-/* Bahn mit einem Punkt pro Schultag. --dot ist der Punktdurchmesser, --figure die Figurenhoehe. */
+/*
+ * Bahn mit einem Punkt pro Schultag.
+ * --dot ist der Punktdurchmesser, --figure die Figurenhoehe.
+ * Der Zeilenabstand ist so gross, dass die Figur zwischen zwei Zeilen Platz hat.
+ */
 .track {
     --dot: 14px;
-    --figure: 36px;
+    --figure: 30px;
+    --row-gap: calc(var(--figure) - var(--dot) + 2px);
     position: relative;
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
-    column-gap: calc(var(--dot) * 0.9);
-    row-gap: calc(var(--figure) * 0.85);
-    padding-top: var(--figure);
+    gap: 22px 30px;
     padding-bottom: 4px;
 }
 
 .track--total {
-    --dot: 13px;
-    --figure: 34px;
+    --dot: 14px;
+    --figure: 30px;
 }
 
 .track--month {
-    --dot: 16px;
-    --figure: 42px;
+    --dot: 22px;
+    --figure: 48px;
+    justify-content: center;
 }
 
 .track--week {
     --dot: 34px;
-    --figure: 80px;
-    column-gap: 0;
+    --figure: 76px;
+    justify-content: center;
 }
 
-.week-group {
-    display: flex;
-    gap: calc(var(--dot) * 0.45);
+.block__title {
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
 }
 
-.track--week .week-group {
-    gap: calc(var(--dot) * 0.7);
+.block__grid {
+    display: grid;
+    grid-template-columns: repeat(5, var(--dot));
+    column-gap: calc(var(--dot) * 0.55);
+    row-gap: var(--row-gap);
+    align-items: center;
+    justify-items: center;
+}
+
+.block__weekday {
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--text-muted);
+}
+
+.track--month .block__weekday,
+.track--week .block__weekday {
+    font-size: 0.8rem;
 }
 
 .dot {
@@ -148,7 +238,7 @@ body {
     height: var(--dot);
     border-radius: 50%;
     border: 2px solid var(--dot-border);
-    background: #ffffff;
+    background: var(--surface);
 }
 
 .dot--done {
@@ -159,7 +249,20 @@ body {
 .dot--today {
     background: var(--accent);
     border-color: var(--text);
-    box-shadow: 0 0 0 3px #ffffff, 0 0 0 5px var(--accent);
+    box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--accent);
+}
+
+/* Schulfreie Tage: eckiges, schraffiertes Kaestchen statt Punkt. */
+.dot--free {
+    border-radius: 3px;
+    border-color: var(--free-border);
+    background: repeating-linear-gradient(
+        45deg,
+        var(--free-stripe) 0,
+        var(--free-stripe) 2px,
+        transparent 2px,
+        transparent 5px
+    );
 }
 
 .figure {
@@ -179,10 +282,20 @@ body {
     overflow: visible;
 }
 
-.track__empty {
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    padding-bottom: 6px;
+.figure .f-line {
+    stroke: var(--figure-line);
+}
+
+.figure .f-solid {
+    fill: var(--figure-line);
+}
+
+.figure .f-solid-dark {
+    fill: #111827;
+}
+
+.figure .f-solid-dark-stroke {
+    stroke: #111827;
 }
 
 .card__meta {
@@ -190,7 +303,7 @@ body {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 6px 16px;
-    margin-top: 14px;
+    margin-top: 16px;
     color: var(--text-muted);
     font-size: 0.9rem;
 }
@@ -226,6 +339,15 @@ body {
 
     .track--week {
         --dot: 28px;
-        --figure: 66px;
+        --figure: 62px;
+    }
+
+    .track--month {
+        --dot: 20px;
+        --figure: 44px;
+    }
+
+    .theme-toggle {
+        right: 12px;
     }
 }
